@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pd-print-monitor"
+version = "0.1.0"
+description = "3D print monitor plugin for personal-dashboard: the print's state, its latest picture, and a link to the monitor's live page."
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+    "Pillow>=10",
+]
+
+[project.entry-points."personal_dashboard.modules"]
+print-monitor = "pd_print_monitor.library:PrintMonitor"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pd_print_monitor*"]

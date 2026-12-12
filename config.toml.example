@@ -1,0 +1,29 @@
+enabled = true
+
+# The monitor's live page, as this computer reaches it. The dashboard fetches the print's
+# status and pictures from here, so the browser never has to reach the monitor.
+monitor_url = "http://127.0.0.1:8765"
+
+# The live page's address for the card's links, as your browser reaches it (the monitor's
+# [page] link). Without it, monitor_url.
+# link = "http://my-computer.local:8765/"
+
+# What the card shows while someone is at the screen during a print: "composite",
+# "camera", or "synthetic" (the live page's Expected view). With "camera", the card never
+# asks the monitor to draw.
+view = "composite"
+
+# Minutes without a mouse, key, touch, or scroll on the dashboard before the card stops
+# asking the monitor to draw, and shows the camera's stills instead.
+idle_minutes = 10
+
+# Pictures are scaled down to this width, and saved at this JPEG quality, before they go
+# to the browser.
+image_width = 960
+image_quality = 80
+
+[widget]
+default_w = 4
+default_h = 6
+min_w = 3
+min_h = 4

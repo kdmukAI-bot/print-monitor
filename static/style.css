@@ -1,0 +1,100 @@
+/* The 3D print monitor's card. The picture takes whatever height the tile has left. */
+
+#print-monitor-widget {
+  height: 100%;
+}
+
+.pd-print {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pd-print [hidden] {
+  display: none !important;
+}
+
+.pd-print p {
+  margin: 0 0 2px 0;
+  font-size: 15px;
+}
+
+.pd-print-task {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-print-state,
+.pd-print-time {
+  color: var(--pd-muted);
+}
+
+.pd-print-bad {
+  color: var(--pd-state-critical);
+  font-weight: 600;
+}
+
+.pd-print-frame {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 120px;
+  margin-top: 6px;
+  background: var(--pd-surface-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Black behind a picture, as letterboxing; the dashboard's gray with none. */
+.pd-print-frame:has(> img:not([hidden])) {
+  background: #000;
+}
+
+.pd-print-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pd-print-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  color: var(--pd-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.pd-print-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--pd-text);
+  font-size: 13px;
+}
+
+.pd-print-spin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: pd-print-spin 0.9s linear infinite;
+}
+
+@keyframes pd-print-spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,26 @@
+<div class="pd-print" data-print-card
+     data-view="{{ data.view }}" data-idle-minutes="{{ data.idle_minutes }}">
+  <h2><a href="{{ data.link }}" target="_blank" rel="noopener">3D Print Monitor</a></h2>
+  <p class="pd-print-task" hidden></p>
+  <p class="pd-print-state"></p>
+  <p class="pd-print-time" hidden></p>
+  <p class="pd-print-problems" hidden></p>
+  <a class="pd-print-frame" href="{{ data.link }}" target="_blank" rel="noopener">
+    <img alt="The print" hidden>
+    <span class="pd-print-empty" hidden></span>
+    <span class="pd-print-spin" hidden></span>
+    <span class="pd-print-tag" hidden></span>
+  </a>
+  <script type="application/json" class="pd-print-initial">{{ data.status | tojson }}</script>
+</div>
+<script src="/static/print-monitor/card.js?v={{ asset_v() }}"></script>
+<script>
+(function () {
+  // htmx runs this before card.js has loaded on a cold cache: wait for it.
+  function go() {
+    if (!window.PrintCard) return setTimeout(go, 30);
+    document.querySelectorAll("[data-print-card]:not([data-started])").forEach(window.PrintCard.start);
+  }
+  go();
+})();
+</script>
