@@ -171,6 +171,8 @@ window.PrintCard = window.PrintCard || (function () {
       // The configured view while drawing for someone, and between prints its last
       // picture; the camera's stills while paused or with no one at the screen.
       let kind = m === "live" || m === "idle" ? view : "camera";
+      // While the printer gets ready, the drawn views are still the last print's.
+      if (m === "live" && status.printer.stage !== "printing") kind = "camera";
       const late = kind !== "camera" && m === "live" && pics[kind].late && status.drawing;
       if (!pics[kind].n || status.why) kind = "camera";  // nothing drawn, or can't draw
       // While the drawn view catches up, show the camera's stills in its place, unless
